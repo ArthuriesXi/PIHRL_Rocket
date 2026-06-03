@@ -1,0 +1,61 @@
+name: vertical
+stage: stage0_vertical
+table_files:
+  rocket: config/tables/table_01_rocket.yaml
+  attitude: config/tables/table_02_attitude_stabilization.yaml
+  training_eval: config/tables/table_07_training_eval.yaml
+  state_action: config/tables/table_04_state_action.yaml
+  reward: config/tables/table_08_reward_weights.yaml
+  atmosphere: config/tables/table_05_atmosphere.yaml
+  aero: config/tables/table_06_aero_coeff.yaml
+integrator:
+  dt: 0.01
+  frame_skip: 10
+limits:
+  max_time: 20.0
+  max_abs_speed: 400.0
+  max_abs_position: 6000.0
+  max_abs_angle_deg: 120.0
+  quaternion_norm_tolerance: 0.05
+control:
+  k_damp: 1.0
+  wind_inertial:
+  - 0.0
+  - 0.0
+  - 0.0
+  tvc_ema_alpha: 0.35
+  action_rate_limit: 20.0
+  tvc_rate_limit_deg_s: 1000000000.0
+  tvc_hold_deadband_deg: 0.0
+  tvc_sign_hysteresis_deg: 0.0
+  tvc_min_hold_steps: 0
+  initial_tvc_from_guidance: true
+  vertical_force_initial_action_on_first_step: true
+  residual_gain_thrust: 0.98
+  residual_gain_yaw: 1.2
+  residual_gain_pitch: 1.2
+  residual_deadband: 0.0
+  policy_output_total_mix: 0.0
+  guidance_blend_initial: 0.9
+  guidance_blend_final: 0.9
+  residual_gain_initial: 1.0
+  residual_gain_final: 1.0
+  policy_total_mix_initial: 0.05
+  policy_total_mix_final: 0.05
+  blend_anneal_episodes: 1
+  vertical_guidance_zero_tvc: false
+  vertical_guidance_tvc_blend: 0.75
+  policy_action_scale:
+  - 0.3
+  - 0.08
+  - 0.08
+  vertical_inherit_initial_action: true
+  vertical_theta_fail_tolerance_deg: 0.4
+  vertical_theta_fail_check_below_y: 23.0
+  vertical_terminal_tvc_limit_deg: 1.2
+  vertical_terminal_tvc_limit_start_y: 23.0
+  vertical_terminal_tvc_limit_end_y: 21.6
+  vertical_tvc_centering_start_y: 33.0
+  vertical_tvc_centering_end_y: 22.0
+  vertical_tvc_centering_min_gain: 0.82
+  vertical_tvc_centering_power: 1.4

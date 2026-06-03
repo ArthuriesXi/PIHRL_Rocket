@@ -1,0 +1,5 @@
+name: crosswind
+episodes_per_case: 100
+seed: 123
+speeds: [0.0, 2.0, 4.0, 6.0, 8.0, 10.0]
+directions_deg: [0.0, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0]

@@ -1,0 +1,66 @@
+name: horizontal
+stage: stage1_horizontal
+table_files:
+  rocket: config/tables/table_01_rocket.yaml
+  attitude: config/tables/table_02_attitude_stabilization.yaml
+  training_eval: config/tables/table_07_training_eval.yaml
+  state_action: config/tables/table_04_state_action.yaml
+  reward: config/tables/table_08_reward_weights.yaml
+  atmosphere: config/tables/table_05_atmosphere.yaml
+  aero: config/tables/table_06_aero_coeff.yaml
+integrator:
+  dt: 0.01
+  frame_skip: 10
+limits:
+  max_time: 80.0
+  max_abs_speed: 800.0
+  max_abs_position: 10000.0
+  max_abs_angle_deg: 120.0
+  quaternion_norm_tolerance: 0.05
+control:
+  k_damp: 1.0
+  wind_inertial:
+  - 0.0
+  - 0.0
+  - 0.0
+  tvc_ema_alpha: 0.35
+  action_rate_limit: 20.0
+  tvc_rate_limit_deg_s: 1000000000.0
+  tvc_hold_deadband_deg: 0.0
+  tvc_sign_hysteresis_deg: 0.0
+  tvc_min_hold_steps: 0
+  initial_tvc_from_guidance: true
+  residual_gain_thrust: 1.0
+  residual_gain_yaw: 0.8
+  residual_gain_pitch: 0.8
+  residual_deadband: 0.0
+  stage1_tgo_root_selection: smallest_positive
+  stage1_tgo_enforce_monotone: true
+  stage1_tgo_monotone_epsilon: 0.0
+  stage1_tgo_max_decrease_per_step: 0.5
+  policy_output_total_mix: 0.0
+  guidance_blend_initial: 1.0
+  guidance_blend_final: 0.2
+  residual_gain_initial: 1.0
+  residual_gain_final: 0.8
+  policy_total_mix_initial: 0.2
+  policy_total_mix_final: 1.0
+  blend_anneal_episodes: 3000
+  policy_action_scale:
+  - 1.0
+  - 0.7
+  - 0.7
+success_evaluation:
+  mode: best_point
+  early_stop_on_rebound: true
+  rebound_ratio: 1.8
+  rebound_abs: 1.0
+  rebound_patience_steps: 8
+  record_trajectory_until_best_point: true
+  handoff_window:
+    required_hold_steps: 1
+    terminal_window_steps: 8
+    enable_tvc_constraints: false
+    max_omega_deg_s: 1000000000.0
+    max_tvc_rate_deg_s: 1000000000.0
+    max_tvc_jitter_deg_s2: 1000000000000.0

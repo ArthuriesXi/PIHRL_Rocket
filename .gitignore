@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.venv/
+venv/
+env_venv/
+
+.idea/
+.vscode/
+.vs/
+
+*.log
+*.tmp
+
+# Generated experiment artifacts
+store/train/**
+store/eval/**
+output/**
+
+# Keep the curated Strategy A assets and small stage0 sample dataset.
+!store/best/
+!store/best/strategy_a/
+!store/best/strategy_a/**
+!store/datasets/
+!store/datasets/stage0_initial_samples/
+!store/datasets/stage0_initial_samples/**

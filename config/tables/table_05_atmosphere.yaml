@@ -1,0 +1,36 @@
+﻿atmosphere:
+  model:
+    name: GOST_4401_81_simplified_ISA_piecewise
+    description: 使用分层标准大气近似实现，接口保留为 GOST/ISA 可替换
+  constants:
+    earth_radius:
+      symbol: R_e
+      value: 6356766.0
+      unit: m
+    gas_constant_air:
+      symbol: R_air
+      value: 287.05287
+      unit: J/(kg*K)
+    gamma_air:
+      symbol: gamma
+      value: 1.4
+      unit: dimensionless
+    g0:
+      symbol: g0
+      value: 9.80665
+      unit: m/s^2
+  layers:
+    - [0.0, 288.15, 101325.0, -0.0065]
+    - [11000.0, 216.65, 22632.06, 0.0]
+    - [20000.0, 216.65, 5474.889, 0.001]
+    - [32000.0, 228.65, 868.019, 0.0028]
+    - [47000.0, 270.65, 110.906, 0.0]
+    - [51000.0, 270.65, 66.9389, -0.0028]
+    - [71000.0, 214.65, 3.95642, -0.002]
+    - [85000.0, 186.65, 0.3734, 0.0]
+  formulas:
+    geopotential_height: H = R_e * h / (R_e + h)
+    pressure_gradient_layer: P = P_b * (T_b / T)^(g0/(L*R_air))
+    pressure_isothermal_layer: P = P_b * exp(-g0*(H-H_b)/(R_air*T_b))
+    density: rho = P / (R_air * T)
+    speed_of_sound: a = sqrt(gamma_air * R_air * T)

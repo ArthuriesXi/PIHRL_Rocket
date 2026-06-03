@@ -1,0 +1,66 @@
+reward_weights:
+  error_metric:
+    formula: e_bar = D^{-1} e; Phi = e_bar^T W e_bar
+    description: 先构造综合误差指标 Phi，再用 Phi 设计奖励
+  horizontal_weights:
+    lateral_position: 0.2
+    vertical_height: 0.03
+    lateral_velocity: 0.15
+    vertical_velocity: 0.03
+    tilt_angle: 0.38
+    angular_rate: 0.52
+    angle_of_attack: 0.2
+    gamma_roll: 0.63
+    sideslip_angle: 0.2
+  vertical_weights:
+    lateral_position: 0.0
+    vertical_height: 1.8
+    lateral_velocity: 0.0
+    vertical_velocity: 4.2
+    tilt_angle: 0.12
+    angular_rate: 0.1
+    angle_of_attack: 0.0
+    gamma_roll: 0.0
+    sideslip_angle: 0.0
+  scales:
+    lateral_position: 320.0
+    vertical_height: 4000.0
+    lateral_velocity: 22.0
+    vertical_velocity: 320.0
+    tilt_angle_deg: 12.0
+    angular_rate: 0.2
+    angle_of_attack_deg: 15.0
+    sideslip_angle_deg: 15.0
+  reward_terms:
+    progress:
+      formula: r_progress = clip(Phi_prev - Phi_curr, -1, 1)
+      scale: 0.5
+    target_window:
+      formula: r_window = sum_i 1[abs(e_i) <= window_i]
+      scale_horizontal: 0.1
+      scale_vertical: 0.1
+    smoothness:
+      formula: r_smooth = -lambda_smooth * ||u_actual_t - u_actual_{t-1}||^2
+      horizontal_lambda: 0.05
+      horizontal_lambda_thrust: 0.03
+      horizontal_lambda_tvc: 0.12
+      horizontal_lambda_tvc_jerk: 0.06
+      horizontal_lambda_tvc_switch: 0.06
+      horizontal_tvc_switch_deadzone: 0.03
+      vertical_lambda: 0.08
+      scale: 1.0
+    safety:
+      formula: r_roll_barrier = -lambda * f(|gamma| / gamma_limit)
+      horizontal_lambda_roll_barrier: 0.14
+      roll_barrier_start_ratio: 0.45
+      roll_barrier_limit_deg: 10.0
+    terminal:
+      formula: r_terminal = R_success if success else -R_fail - lambda_terminal *
+        Phi_terminal
+      R_success: 120.0
+      R_fail: 120.0
+      lambda_terminal: 6.0
+      scale: 1.0
+  total_reward:
+    formula: r = s_p * r_progress + s_w * r_window + s_s * r_smooth + s_t * r_terminal
+    note: 为控制奖励量级，允许统一缩放各奖励子项。

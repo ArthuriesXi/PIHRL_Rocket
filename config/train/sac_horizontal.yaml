@@ -1,0 +1,29 @@
+stage: horizontal
+algorithm: SAC
+policy: MlpPolicy
+env_config: config/env/horizontal.yaml
+seed: 42
+model:
+  learning_rate: 0.0002
+  buffer_size: 300000
+  learning_starts: 5000
+  batch_size: 512
+  tau: 0.005
+  gamma: 0.99
+  train_freq: 4
+  gradient_steps: 4
+  verbose: 1
+run:
+  dry_run_steps: 3
+  total_timesteps: 1000000
+expert_replay:
+  enabled: true
+  prefill_steps: 60000
+  chunk_steps: 10000
+  initial_ratio: 0.8
+  final_ratio: 0.2
+  min_insert_steps: 1000
+  max_insert_steps: 8000
+  policy_blend_initial: 0.0
+  policy_blend_final: 0.05
+  action_noise_std: 0.01

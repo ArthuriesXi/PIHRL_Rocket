@@ -1,0 +1,50 @@
+{
+  "strategy_bundle": "overall_policyA_paper_case",
+  "k_damp": 1.0,
+  "horizontal_model_path": "store/best/strategy_a/horizontal_strategy_a_sac.zip",
+  "vertical_model_path": "store/best/strategy_a/vertical_strategy_a_ppo.zip",
+  "horizontal_env_config_path": "store/best/strategy_a/horizontal_env_config.yaml",
+  "vertical_env_config_path": "store/best/strategy_a/vertical_env_config.yaml",
+  "source": {
+    "overall_single_case_summary": "output/cases/overall_policyA_vs_guidance_single/summary.json",
+    "horizontal_source_training_run": "horizontal743train / segment01",
+    "vertical_source_training_run": "vertical400train / softcenter"
+  },
+  "overall_single_trajectory_reference": {
+    "seed": 1673000,
+    "disturbance": {
+      "base_speed_mps": 8.0,
+      "gust_speed_mps": 10.0,
+      "direction_deg": 45.0,
+      "start_s": 8.0,
+      "end_s": 34.0,
+      "period_s": 5.0
+    },
+    "policy_success": true,
+    "pure_guidance_success": false,
+    "pure_guidance_failure_reason": "horizontal:roll_angle_limit",
+    "policy_vertical_start_time": 30.300000000001923,
+    "policy_terminal_y": 20.931612731504494,
+    "pure_guidance_terminal_y": 60.36583375241316
+  },
+  "horizontal_formal_eval_100": {
+    "success_rate": 0.89,
+    "terminal_position_error": 0.9510244059613976,
+    "terminal_velocity_error": 6.394129225292993,
+    "terminal_attitude_error": 3.6198881184034075,
+    "terminal_angular_rate": 0.059861220118549746,
+    "fuel_consumption": 6008.268072646277,
+    "episodes": 100,
+    "seed": 1673000
+  },
+  "vertical_formal_eval_100": {
+    "success_rate": 1.0,
+    "terminal_position_error": 1.6540609095308958,
+    "terminal_velocity_error": 0.9636093585635795,
+    "terminal_attitude_error": 3.0744455100110906,
+    "terminal_angular_rate": 0.0808828994871955,
+    "fuel_consumption": 609.9758182844864,
+    "episodes": 100,
+    "seed": 659800
+  }
+}

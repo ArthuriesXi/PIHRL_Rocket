@@ -1,0 +1,9 @@
+﻿numpy
+scipy
+pandas
+matplotlib
+pyyaml
+gymnasium
+stable-baselines3
+torch
+pytest

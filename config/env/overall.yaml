@@ -1,0 +1,45 @@
+﻿name: overall
+stage: overall
+table_files:
+  rocket: config/tables/table_01_rocket.yaml
+  attitude: config/tables/table_02_attitude_stabilization.yaml
+  training_eval: config/tables/table_07_training_eval.yaml
+  state_action: config/tables/table_04_state_action.yaml
+  reward: config/tables/table_08_reward_weights.yaml
+  atmosphere: config/tables/table_05_atmosphere.yaml
+  aero: config/tables/table_06_aero_coeff.yaml
+integrator:
+  dt: 0.01
+  frame_skip: 10
+limits:
+  max_time: 80.0
+  max_abs_speed: 800.0
+  max_abs_position: 10000.0
+  max_abs_angle_deg: 120.0
+  quaternion_norm_tolerance: 0.05
+control:
+  k_damp: 0.25
+  wind_inertial: [0.0, 0.0, 0.0]
+  tvc_ema_alpha: 0.35
+  action_rate_limit: 20.0
+  tvc_rate_limit_deg_s: 1000000000.0
+  tvc_hold_deadband_deg: 0.0
+  tvc_sign_hysteresis_deg: 0.0
+  tvc_min_hold_steps: 0
+  initial_tvc_from_guidance: true
+  residual_gain_thrust: 1.0
+  residual_gain_yaw: 1.0
+  residual_gain_pitch: 1.0
+  residual_deadband: 0.0
+  policy_output_total_mix: 0.0
+  guidance_blend_initial: 1.0
+  guidance_blend_final: 1.0
+  residual_gain_initial: 1.0
+  residual_gain_final: 1.0
+  policy_total_mix_initial: 0.0
+  policy_total_mix_final: 0.0
+  blend_anneal_episodes: 1
+switch:
+  mode: window
+  horizontal_to_vertical_height: 60.0
+  smoothing_steps: 5

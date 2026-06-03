@@ -1,0 +1,27 @@
+{
+  "name": "Strategy A overall policy",
+  "mode": "stagewise",
+  "description": "PI-HRL Strategy A stitches the reference SAC horizontal policy and PPO vertical policy. The vertical phase inherits the terminal state and executed action from the horizontal phase.",
+  "horizontal_model_path": "store/best/strategy_a/horizontal_strategy_a_sac.zip",
+  "vertical_model_path": "store/best/strategy_a/vertical_strategy_a_ppo.zip",
+  "horizontal_env_config_path": "store/best/strategy_a/horizontal_env_config.yaml",
+  "vertical_env_config_path": "store/best/strategy_a/vertical_env_config.yaml",
+  "horizontal_policy": {
+    "algorithm": "SAC",
+    "path": "store/best/strategy_a/horizontal_strategy_a_sac.zip",
+    "env_config": "store/best/strategy_a/horizontal_env_config.yaml",
+    "source_training_run": "horizontal743train / segment01"
+  },
+  "vertical_policy": {
+    "algorithm": "PPO",
+    "path": "store/best/strategy_a/vertical_strategy_a_ppo.zip",
+    "env_config": "store/best/strategy_a/vertical_env_config.yaml",
+    "source_training_run": "vertical400train / softcenter"
+  },
+  "reference_evaluation": {
+    "note": "The overall reference single-case uses seed 1673000 with the disturbance profile recorded in reference_metrics.json. Stage-wise MC references are recorded separately.",
+    "seed": 1673000,
+    "k_damp": 1.0,
+    "metrics_path": "store/best/strategy_a/reference_metrics.json"
+  }
+}

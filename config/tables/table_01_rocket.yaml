@@ -1,0 +1,115 @@
+﻿rocket:
+  height:
+    symbol: H
+    value: 41.2
+    unit: m
+    description: 火箭高度
+  diameter:
+    symbol: D
+    value: 3.7
+    unit: m
+    description: 火箭直径
+  radius:
+    symbol: R
+    value: 1.85
+    unit: m
+    description: 火箭半径
+  center_of_gravity:
+    symbol: L_cg
+    value: 20.6
+    unit: m
+    description: 质心位置，沿箭体轴向近似取半箭长
+  reference_area:
+    symbol: S_ref
+    formula: pi * R^2
+    value: 10.752100840336
+    unit: m^2
+    description: 参考面积
+  reference_length:
+    symbol: L_ref
+    value: 41.2
+    unit: m
+    description: 参考长度
+  center_of_pressure:
+    symbol: L_cp
+    value: 13.7333333333
+    unit: m
+    description: 压心位置，默认取约 1/3 箭长；如论文最终表格不同，后续统一改 yaml
+  initial_mass:
+    symbol: m0
+    value: 34500.0
+    unit: kg
+    description: 名义初始质量
+  initial_mass_range:
+    symbol: m0_range
+    value: [33800.0, 35200.0]
+    unit: kg
+    description: stage1 初始质量采样范围
+  dry_mass:
+    symbol: m_dry
+    value: 25600.0
+    unit: kg
+    description: 干质量
+  specific_impulse:
+    symbol: Isp
+    value: 283.0
+    unit: s
+    description: 发动机比冲
+  max_thrust:
+    symbol: T_max
+    value: 820000.0
+    unit: N
+    description: 最大推力
+  min_thrust_ratio:
+    symbol: rho_min
+    value: 0.30
+    unit: dimensionless
+    description: 最小推力比例
+  min_thrust:
+    symbol: T_min
+    formula: rho_min * T_max
+    value: 246000.0
+    unit: N
+    description: 最小推力
+  thrust_rate:
+    symbol: dot_T_max
+    value: 820000.0
+    unit: N/s
+    description: 推力变化率，默认 1 秒可从 0 爬升到最大推力
+  max_tvc_angle:
+    symbol: delta_max
+    value: 10.0
+    unit: deg
+    description: 最大发动机摆角
+  engine_cutoff_ratio:
+    symbol: rho_cutoff
+    value: 0.08
+    unit: dimensionless
+    description: 小于该比例视为关机请求
+  gravity_standard:
+    symbol: g0
+    value: 9.80665
+    unit: m/s^2
+    description: 标准重力加速度
+  integration_dt:
+    symbol: dt
+    value: 0.01
+    unit: s
+    description: 动力学积分步长
+  control_frame_skip:
+    symbol: frame_skip
+    value: 10
+    unit: step
+    description: 每 10 个积分步执行一次控制
+  control_dt:
+    symbol: dt_ctrl
+    value: 0.1
+    unit: s
+    description: 控制步长
+  max_time:
+    symbol: t_max
+    value: 80.0
+    unit: s
+    description: 单回合最大仿真时间
+  note:
+    value: 部分默认值由 prompt 显式给定。

@@ -1,0 +1,38 @@
+﻿guidance_initial_case:
+  position:
+    symbol: r0
+    value: [300.0, 4000.0, 300.0]
+    unit: m
+    description: 引导律先验算例初始位置
+  velocity:
+    symbol: v0
+    value: [-20.0, -300.0, -20.0]
+    unit: m/s
+    description: 引导律先验算例初始速度
+  euler_deg:
+    symbol: [psi0, theta0, gamma0]
+    value: [0.0, -80.0, 0.0]
+    unit: deg
+    description: 初始姿态角，欧拉角仅用于初始化和绘图
+  omega:
+    symbol: omega0
+    value: [0.0, 0.0, 0.0]
+    unit: rad/s
+    description: 初始角速度
+  mass:
+    symbol: m0
+    value: 34500.0
+    unit: kg
+    description: 初始质量
+  target_position:
+    symbol: rf
+    value: [0.0, 0, 0.0]
+    unit: m
+    description: 目标位置，y=质心高度附近
+  target_velocity:
+    symbol: vf
+    value: [0.0, 0.0, 0.0]
+    unit: m/s
+    description: 目标速度
+  note:
+    value: 默认值由 prompt 显式给定。

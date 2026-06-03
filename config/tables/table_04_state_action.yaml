@@ -1,0 +1,28 @@
+﻿state_action:
+  state_order:
+    symbol: x
+    value: [x, y, z, vx, vy, vz, q0, q1, q2, q3, wx, wy, wz, m]
+    description: 状态顺序固定，不得修改。四元数为 w-first，即 q=[q0,q1,q2,q3]
+  action_order:
+    symbol: u
+    value: [u_T, u_yaw, u_pitch]
+    range: [-1.0, 1.0]
+    description: 动作顺序固定，不得修改
+  physical_action:
+    value: [thrust, tvc_yaw_z, tvc_pitch_y]
+    description: 分别对应推力、绕 z 轴偏航摆角、绕 y 轴俯仰摆角
+  action_chain:
+    value: u_res = shape(u_res_raw); u_cmd = clip(u_base + u_res, -1, 1); u_actual = actuator(u_cmd)
+    description: 允许对 RL 原始残差做增益/死区整形后再参与合成；动力学积分只能使用 u_actual
+  thrust_mapping:
+    formula: T_cmd_target = T_min + ((u_T + 1)/2)*(T_max - T_min); actuator enforces initial T=0 and post-ignition T>=T_min
+    description: 去除 u_T 截断关机区；真实推力由执行机构从 0 爬升，点火后不低于最小推力
+  tvc_mapping:
+    formula: delta_z = u_yaw * delta_max; delta_y = u_pitch * delta_max
+    description: TVC 摆角映射
+  normalization:
+    position_scale: 4000.0
+    velocity_scale: 320.0
+    omega_scale: 1.0
+    mass_scale: 35200.0
+    description: 初始归一化尺度，可在后续调参

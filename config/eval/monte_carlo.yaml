@@ -1,0 +1,5 @@
+﻿name: monte_carlo
+episodes: 100
+seed: 123
+save_dir: store/eval/
+success_rate_threshold: 0.9
