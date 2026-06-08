@@ -61,23 +61,21 @@ stage1 / horizontal -> stage0 / vertical -> overall
 
 建议使用 Python `>=3.10`，与 `pyproject.toml` 保持一致。
 
-所有 `python -m ...` 命令都需要在项目根目录运行，也就是包含 `eval/`、`env/`、`store/` 的目录。例如：
+先克隆仓库并进入项目根目录：
 
-```powershell
-cd C:\Users\arthuriesxi\Desktop\PIHRL_Rocket
+```bash
+git clone https://github.com/ArthuriesXi/PIHRL_Rocket.git
+cd PIHRL_Rocket
 ```
 
-如果仓库克隆在 `C:\Users\arthuriesxi\source\repos\PIHRL_Rocket`，则先进入该目录：
-
-```powershell
-cd C:\Users\arthuriesxi\source\repos\PIHRL_Rocket
-```
+所有 `python -m ...` 命令都需要在项目根目录运行，也就是包含 `eval/`、`env/`、`store/` 的目录。
 
 Windows PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
@@ -86,7 +84,14 @@ Linux/macOS:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+安装后可以运行快速检查：
+
+```bash
+python -m eval.smoke_test
 ```
 
 ## 快速检查
@@ -303,28 +308,37 @@ stage1 / horizontal -> stage0 / vertical -> overall
 
 Python `>=3.10` is recommended.
 
-Run all `python -m ...` commands from the project root, the directory that contains `eval/`, `env/`, and `store/`. For example:
+Clone the repository and enter the project root:
 
-```powershell
-cd C:\Users\arthuriesxi\Desktop\PIHRL_Rocket
+```bash
+git clone https://github.com/ArthuriesXi/PIHRL_Rocket.git
+cd PIHRL_Rocket
 ```
 
-If the repository is cloned under `C:\Users\arthuriesxi\source\repos\PIHRL_Rocket`, enter that folder first:
+Run all `python -m ...` commands from the project root, the directory that contains `eval/`, `env/`, and `store/`.
+
+Windows PowerShell:
 
 ```powershell
-cd C:\Users\arthuriesxi\source\repos\PIHRL_Rocket
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
+
+Linux/macOS:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-On Windows PowerShell:
+After installation, run a quick smoke test:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
+```bash
+python -m eval.smoke_test
 ```
 
 ## Quick Check
